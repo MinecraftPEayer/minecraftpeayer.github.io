@@ -134,11 +134,12 @@ export function buildAnswerTimeline(chart: SimaiChart): TimelineResult {
         }
 
         for (const note of collection) {
-            // Hold and touch-hold releases retain the existing answer-sound behavior.
+            // Hold and touch-hold releases always play the normal sound;
+            // a Break Hold only plays the Break sound at its head.
             if (note.length !== undefined && note.length > 0) {
                 candidates.push({
                     time: collection.time + note.length + chart.first,
-                    kind: isBreak(note) ? 'break' : 'normal',
+                    kind: 'normal',
                 });
             }
         }
